@@ -1,0 +1,188 @@
+import turtle
+import random as r
+import math
+
+# ==================== 基本设置 ====================
+t = turtle.Turtle()
+t.speed(0)           # 最快速度
+t.hideturtle()       # 隐藏箭头
+turtle.colormode(255)
+turtle.bgcolor("black")
+
+# ==================== 画生日蛋糕 ====================
+def draw_birthday_cake():
+    # 整体位置：放在原来心形的大致区域（上方中央偏左）
+    base_x = -30
+    base_y = -50   # 蛋糕底部 y 坐标
+
+    # 底层蛋糕（最大一层，巧克力色或粉色）
+    t.penup()
+    t.goto(base_x - 120, base_y)
+    t.pendown()
+    t.pencolor("#d2691e")      # 巧克力棕边框
+    t.fillcolor("#ffb6c1")     # 浅粉主体
+    t.begin_fill()
+    t.forward(240)
+    t.left(90)
+    t.forward(80)
+    t.left(90)
+    t.forward(240)
+    t.left(90)
+    t.forward(80)
+    t.end_fill()
+
+    # 中层蛋糕
+    t.penup()
+    t.goto(base_x - 80, base_y + 80)
+    t.pendown()
+    t.fillcolor("#ff69b4")     # 热粉色
+    t.begin_fill()
+    t.forward(160)
+    t.left(90)
+    t.forward(70)
+    t.left(90)
+    t.forward(160)
+    t.left(90)
+    t.forward(70)
+    t.end_fill()
+
+    # 上层蛋糕（最小）
+    t.penup()
+    t.goto(base_x - 40, base_y + 150)
+    t.pendown()
+    t.fillcolor("#ffc0cb")     # 更浅的粉
+    t.begin_fill()
+    t.forward(80)
+    t.left(90)
+    t.forward(60)
+    t.left(90)
+    t.forward(80)
+    t.left(90)
+    t.forward(60)
+    t.end_fill()
+
+    # 奶油装饰（白色波浪边 - 简单版）
+    t.penup()
+    t.goto(base_x - 120, base_y + 80)   # 中层顶部奶油
+    t.pendown()
+    t.pencolor("white")
+    t.width(12)
+    for _ in range(8):
+        t.circle(12, 180)
+        t.right(180)
+        t.circle(12, 180)
+        t.forward(20)
+
+    t.penup()
+    t.goto(base_x - 120, base_y)        # 底层顶部奶油
+    t.pendown()
+    for _ in range(12):
+        t.circle(10, 180)
+        t.right(180)
+        t.circle(10, 180)
+        t.forward(16)
+
+    # 蜡烛 + 火焰（3根）
+    candle_positions = [-40, 0, 40]
+    candle_colors = ["#ff4500", "#4169e1", "#ffd700"]  # 橙红、蓝、金
+
+    for i, pos_x in enumerate(candle_positions):
+        # 蜡烛身
+        t.penup()
+        t.goto(base_x + pos_x, base_y + 210)
+        t.pendown()
+        t.pencolor(candle_colors[i])
+        t.width(7)
+        t.forward(50)
+
+        # 火焰外层（橙色）
+        t.penup()
+        t.goto(base_x + pos_x, base_y + 260)
+        t.pendown()
+        t.color("orange")
+        t.begin_fill()
+        t.circle(14)
+        t.end_fill()
+
+        # 火焰内层（黄色）
+        t.penup()
+        t.goto(base_x + pos_x, base_y + 255)
+        t.pendown()
+        t.color("yellow")
+        t.begin_fill()
+        t.circle(9)
+        t.end_fill()
+
+# ==================== 随机彩色点（保持不变） ====================
+colors = [
+    "#e28cb9", "#805a8c", "#eaa989", "#6e90b7",
+    "#b8b68f", "#e174b5", "#cf737c", "#7c8782"
+]
+
+# 区域1
+for _ in range(80):
+    t.penup()
+    x = r.randint(-120, 120)
+    y = r.randint(-25, 30)
+    t.goto(x, y)
+    t.pendown()
+    t.dot(r.randint(2, 5), colors[r.randint(0, 7)])
+
+# 区域2
+for _ in range(40):
+    t.penup()
+    x = r.randint(-90, 90)
+    y = r.randint(-35, 10)
+    t.goto(x, y)
+    t.pendown()
+    t.dot(r.randint(2, 5), colors[r.randint(0, 7)])
+
+# 区域3
+for _ in range(40):
+    t.penup()
+    x = r.randint(-80, 80)
+    y = r.randint(60, 90)
+    t.goto(x, y)
+    t.pendown()
+    t.dot(r.randint(2, 5), colors[r.randint(0, 7)])
+
+# 区域4
+for _ in range(30):
+    t.penup()
+    x = r.randint(-50, 50)
+    y = r.randint(45, 70)
+    t.goto(x, y)
+    t.pendown()
+    t.dot(r.randint(2, 5), colors[r.randint(0, 7)])
+
+# 顶部星星/点
+for _ in range(50):
+    t.penup()
+    x = r.randint(-500, 500)
+    y = r.randint(120, 300)
+    t.goto(x, y)
+    t.pendown()
+    t.dot(r.randint(3, 5), colors[r.randint(0, 7)])
+
+# ==================== 写文字 ====================
+t.penup()
+t.setheading(90)
+t.goto(0, 0)
+t.forward(210)
+t.left(90)
+t.forward(170)
+t.pendown()
+
+t.pencolor("#ff8000")
+t.write("Happy Birthday", font=("Curlz MT", 50, "normal"), align="center")
+
+t.penup()
+t.goto(200, -180)
+t.pendown()
+t.write("To: Myanmar", font=("Curlz MT", 30, "normal"), align="left")
+
+t.penup()
+t.goto(0, 0)    # 回到原点
+t.hideturtle()
+
+turtle.done()   # 保持窗口打开
